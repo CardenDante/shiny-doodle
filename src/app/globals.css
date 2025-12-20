@@ -1,47 +1,71 @@
 @import "tailwindcss";
 
-@theme {
-  --color-background: 0 0% 100%;
-  --color-foreground: 222.2 84% 4.9%;
+@layer base {
+  :root {
+    /* White and Blue Theme - Clean and Modern */
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
 
-  --color-card: 0 0% 100%;
-  --color-card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-  --color-popover: 0 0% 100%;
-  --color-popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-  --color-primary: 217 91% 60%;
-  --color-primary-foreground: 0 0% 100%;
+    /* Vibrant Blue Primary */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
 
-  --color-secondary: 210 40% 96.1%;
-  --color-secondary-foreground: 222.2 47.4% 11.2%;
+    /* Light Blue Secondary */
+    --secondary: 214 95% 93%;
+    --secondary-foreground: 217 91% 30%;
 
-  --color-muted: 210 40% 96.1%;
-  --color-muted-foreground: 215.4 16.3% 46.9%;
+    /* Subtle Muted */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 40%;
 
-  --color-accent: 210 40% 96.1%;
-  --color-accent-foreground: 222.2 47.4% 11.2%;
+    /* Light Blue Accent */
+    --accent: 214 95% 93%;
+    --accent-foreground: 217 91% 30%;
 
-  --color-destructive: 0 84.2% 60.2%;
-  --color-destructive-foreground: 0 0% 100%;
+    /* Red Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-  --color-border: 214.3 31.8% 91.4%;
-  --color-input: 214.3 31.8% 91.4%;
-  --color-ring: 217 91% 60%;
+    /* Borders and Inputs */
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 217 91% 60%;
 
-  --radius-lg: 0.5rem;
-  --radius-md: calc(0.5rem - 2px);
-  --radius-sm: calc(0.5rem - 4px);
+    --radius: 0.75rem;
+  }
 }
 
 @layer base {
   * {
-    border-color: hsl(var(--color-border));
+    border-color: hsl(var(--border));
   }
 
   body {
-    background-color: hsl(var(--color-background));
-    color: hsl(var(--color-foreground));
-    font-family: system-ui, -apple-system, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Ensure all cards have solid white backgrounds */
+  [class*="card"] {
+    background-color: white !important;
+  }
+
+  /* Make dialog overlays less transparent */
+  [data-radix-dialog-overlay] {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+  }
+
+  /* Ensure dialog content is solid white */
+  [data-radix-dialog-content] {
+    background-color: white !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
   }
 }

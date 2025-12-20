@@ -53,78 +53,78 @@ export default async function DashboardPage() {
   const stats = await getDashboardStats();
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p className="text-muted-foreground">Overview of today's operations</p>
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-sm md:text-base text-gray-600">Overview of today's operations</p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Attendance Today</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="border-blue-200 shadow-md hover:shadow-lg transition-shadow">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-gradient-to-r from-blue-50 to-white">
+            <CardTitle className="text-sm font-medium text-blue-900">Attendance Today</CardTitle>
+            <Users className="h-5 w-5 text-blue-600" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
+          <CardContent className="pt-4">
+            <div className="text-2xl md:text-3xl font-bold text-blue-600">
               {stats.employeesPresent}/{stats.totalEmployees}
             </div>
-            <p className="text-xs text-muted-foreground">employees present</p>
+            <p className="text-xs text-gray-600 mt-1">employees present</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Production Batches</CardTitle>
-            <Factory className="h-4 w-4 text-muted-foreground" />
+        <Card className="border-blue-200 shadow-md hover:shadow-lg transition-shadow">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-gradient-to-r from-blue-50 to-white">
+            <CardTitle className="text-sm font-medium text-blue-900">Production Batches</CardTitle>
+            <Factory className="h-5 w-5 text-blue-600" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.batchesToday}</div>
-            <p className="text-xs text-muted-foreground">batches today</p>
+          <CardContent className="pt-4">
+            <div className="text-2xl md:text-3xl font-bold text-blue-600">{stats.batchesToday}</div>
+            <p className="text-xs text-gray-600 mt-1">batches today</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Sales Orders</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+        <Card className="border-blue-200 shadow-md hover:shadow-lg transition-shadow">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-gradient-to-r from-blue-50 to-white">
+            <CardTitle className="text-sm font-medium text-blue-900">Sales Orders</CardTitle>
+            <DollarSign className="h-5 w-5 text-blue-600" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.salesToday}</div>
-            <p className="text-xs text-muted-foreground">orders today</p>
+          <CardContent className="pt-4">
+            <div className="text-2xl md:text-3xl font-bold text-blue-600">{stats.salesToday}</div>
+            <p className="text-xs text-gray-600 mt-1">orders today</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Low Stock Alerts</CardTitle>
-            <TrendingDown className="h-4 w-4 text-muted-foreground" />
+        <Card className="border-blue-200 shadow-md hover:shadow-lg transition-shadow">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-gradient-to-r from-blue-50 to-white">
+            <CardTitle className="text-sm font-medium text-blue-900">Low Stock Alerts</CardTitle>
+            <TrendingDown className="h-5 w-5 text-blue-600" />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.lowStock.length}</div>
-            <p className="text-xs text-muted-foreground">items need reorder</p>
+          <CardContent className="pt-4">
+            <div className="text-2xl md:text-3xl font-bold text-blue-600">{stats.lowStock.length}</div>
+            <p className="text-xs text-gray-600 mt-1">items need reorder</p>
           </CardContent>
         </Card>
       </div>
 
       {stats.lowStock.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Low Stock Items</CardTitle>
-            <CardDescription>Items below reorder level</CardDescription>
+        <Card className="border-blue-200 shadow-md">
+          <CardHeader className="bg-gradient-to-r from-red-50 to-white">
+            <CardTitle className="text-gray-900">Low Stock Items</CardTitle>
+            <CardDescription className="text-gray-600">Items below reorder level</CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
+          <CardContent className="pt-4">
+            <div className="space-y-3">
               {stats.lowStock.map((item) => (
-                <div key={item.itemId} className="flex items-center justify-between border-b pb-2 last:border-0">
+                <div key={item.itemId} className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-blue-100 pb-3 last:border-0 gap-2">
                   <div>
-                    <p className="font-medium">{item.itemName}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="font-medium text-gray-900">{item.itemName}</p>
+                    <p className="text-sm text-gray-600">
                       Type: {item.itemType.replace("_", " ")}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="font-medium">
+                  <div className="text-left sm:text-right">
+                    <p className="font-medium text-gray-900">
                       {item.totalQuantity} {item.unit}
                     </p>
                     <Badge variant="destructive" className="mt-1">
