@@ -11,7 +11,9 @@
       "Bash(npm run dev:*)",
       "Bash(taskkill:*)",
       "Bash(ls:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)"
     ]
   }
 }
