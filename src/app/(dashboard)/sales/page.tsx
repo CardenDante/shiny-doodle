@@ -269,25 +269,27 @@ export default function SalesPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-full">
       <div>
-        <h1 className="text-3xl font-bold">Sales</h1>
-        <p className="text-muted-foreground">Manage customers and sales orders</p>
+        <h1 className="text-2xl sm:text-3xl font-bold">Sales</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage customers and sales orders</p>
       </div>
 
-      <Tabs defaultValue="orders">
-        <TabsList>
-          <TabsTrigger value="orders">Orders</TabsTrigger>
-          <TabsTrigger value="customers">Customers</TabsTrigger>
+      <Tabs defaultValue="orders" className="w-full">
+        <TabsList className="w-full sm:w-auto">
+          <TabsTrigger value="orders" className="flex-1 sm:flex-none">Orders</TabsTrigger>
+          <TabsTrigger value="customers" className="flex-1 sm:flex-none">Customers</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="orders" className="space-y-4">
+        <TabsContent value="orders" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => setOrderDialogOpen(true)}>
+            <Button onClick={() => setOrderDialogOpen(true)} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Create Order
             </Button>
           </div>
+
+          <div className="table-responsive w-full overflow-x-auto">
 
           <Table>
             <TableHeader>
@@ -337,16 +339,18 @@ export default function SalesPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
 
-        <TabsContent value="customers" className="space-y-4">
+        <TabsContent value="customers" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => openCustomerDialog()}>
+            <Button onClick={() => openCustomerDialog()} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Add Customer
             </Button>
           </div>
 
+          <div className="table-responsive w-full overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -373,6 +377,7 @@ export default function SalesPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
       </Tabs>
 

@@ -230,27 +230,28 @@ export default function InventoryPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-full">
       <div>
-        <h1 className="text-3xl font-bold">Inventory</h1>
-        <p className="text-muted-foreground">Manage items and track stock levels</p>
+        <h1 className="text-2xl sm:text-3xl font-bold">Inventory</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage items and track stock levels</p>
       </div>
 
-      <Tabs defaultValue="items">
-        <TabsList>
-          <TabsTrigger value="items">Items</TabsTrigger>
-          <TabsTrigger value="movements">Movements</TabsTrigger>
-          <TabsTrigger value="stock">Stock Overview</TabsTrigger>
+      <Tabs defaultValue="items" className="w-full">
+        <TabsList className="w-full sm:w-auto">
+          <TabsTrigger value="items" className="flex-1 sm:flex-none">Items</TabsTrigger>
+          <TabsTrigger value="movements" className="flex-1 sm:flex-none">Movements</TabsTrigger>
+          <TabsTrigger value="stock" className="flex-1 sm:flex-none">Stock</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="items" className="space-y-4">
+        <TabsContent value="items" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => openItemDialog()}>
+            <Button onClick={() => openItemDialog()} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Add Item
             </Button>
           </div>
 
+          <div className="table-responsive w-full overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -283,16 +284,18 @@ export default function InventoryPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
 
-        <TabsContent value="movements" className="space-y-4">
+        <TabsContent value="movements" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => setMovementDialogOpen(true)}>
+            <Button onClick={() => setMovementDialogOpen(true)} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Add Movement
             </Button>
           </div>
 
+          <div className="table-responsive w-full overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -329,9 +332,11 @@ export default function InventoryPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
 
-        <TabsContent value="stock" className="space-y-4">
+        <TabsContent value="stock" className="space-y-4 w-full">
+          <div className="table-responsive w-full overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -362,6 +367,7 @@ export default function InventoryPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
       </Tabs>
 

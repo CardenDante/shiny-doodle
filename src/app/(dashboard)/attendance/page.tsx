@@ -181,26 +181,27 @@ export default function AttendancePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6 w-full max-w-full">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Attendance</h1>
-          <p className="text-muted-foreground">Track employee attendance</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Attendance</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Track employee attendance</p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 w-full sm:w-auto">
           <Input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-40"
+            className="w-full sm:w-40"
           />
-          <Button onClick={() => openDialog()}>
+          <Button onClick={() => openDialog()} className="w-full sm:w-auto">
             <Plus className="mr-2 h-4 w-4" />
             Mark Attendance
           </Button>
         </div>
       </div>
 
+      <div className="table-responsive w-full overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -241,6 +242,7 @@ export default function AttendancePage() {
           )}
         </TableBody>
       </Table>
+      </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>

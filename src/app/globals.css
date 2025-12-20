@@ -86,16 +86,25 @@
   border-color: var(--border);
 }
 
-html,
-body {
+html {
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
+  height: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-family-sans);
   font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Prevent horizontal scrolling globally */
+#__next {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* Ensure all cards have solid white backgrounds */
@@ -112,4 +121,24 @@ body {
 [data-radix-dialog-content] {
   background-color: #fff !important;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Responsive table container */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent tables from causing horizontal scroll */
+table {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 }

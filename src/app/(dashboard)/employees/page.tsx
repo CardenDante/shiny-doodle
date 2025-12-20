@@ -113,18 +113,19 @@ export default function EmployeesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6 w-full max-w-full">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Employees</h1>
-          <p className="text-muted-foreground">Manage your workforce</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Employees</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Manage your workforce</p>
         </div>
-        <Button onClick={() => openDialog()}>
+        <Button onClick={() => openDialog()} className="w-full sm:w-auto">
           <Plus className="mr-2 h-4 w-4" />
           Add Employee
         </Button>
       </div>
 
+      <div className="table-responsive w-full overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -153,6 +154,7 @@ export default function EmployeesPage() {
           ))}
         </TableBody>
       </Table>
+      </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>

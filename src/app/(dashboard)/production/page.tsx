@@ -298,29 +298,29 @@ export default function ProductionPage() {
   const finishedGoods = items.filter((i) => i.type === "finished_good");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-full">
       <div>
-        <h1 className="text-3xl font-bold">Production</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold">Production</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Manage formulas and production batches
         </p>
       </div>
 
-      <Tabs defaultValue="formulas">
-        <TabsList>
-          <TabsTrigger value="formulas">Formulas</TabsTrigger>
-          <TabsTrigger value="batches">Batches</TabsTrigger>
+      <Tabs defaultValue="formulas" className="w-full">
+        <TabsList className="w-full sm:w-auto">
+          <TabsTrigger value="formulas" className="flex-1 sm:flex-none">Formulas</TabsTrigger>
+          <TabsTrigger value="batches" className="flex-1 sm:flex-none">Batches</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="formulas" className="space-y-4">
+        <TabsContent value="formulas" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => setFormulaDialogOpen(true)}>
+            <Button onClick={() => setFormulaDialogOpen(true)} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Add Formula
             </Button>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 w-full">
             {formulas.map((formula) => (
               <Card key={formula.id}>
                 <CardHeader>
@@ -354,14 +354,15 @@ export default function ProductionPage() {
           </div>
         </TabsContent>
 
-        <TabsContent value="batches" className="space-y-4">
+        <TabsContent value="batches" className="space-y-4 w-full">
           <div className="flex justify-end">
-            <Button onClick={() => setBatchDialogOpen(true)}>
+            <Button onClick={() => setBatchDialogOpen(true)} className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               Create Batch
             </Button>
           </div>
 
+          <div className="table-responsive w-full overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -419,6 +420,7 @@ export default function ProductionPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </TabsContent>
       </Tabs>
 
