@@ -152,7 +152,7 @@ export default function LoginPage() {
           <CardHeader className="space-y-1 pb-6">
             <CardTitle className="text-xl sm:text-2xl font-bold text-center text-gray-900">Welcome Back</CardTitle>
             <CardDescription className="text-center text-gray-600">
-              Sign in to access your business management dashboard
+              Sign in to access your dashboard
             </CardDescription>
           </CardHeader>
           <CardContent className="pb-6">

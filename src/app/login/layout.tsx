@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Login | ERP systems",
-  description: "Access your ERP system. We provide innovative software solutions for business automation, animal feed production management, inventory systems, and enterprise resource planning. Trusted by businesses across Africa.",
+  title: "Login | Business Management System",
+  description: "Secure login to your business management system. Streamline operations with integrated ERP, inventory management, production tracking, and sales automation tools. Built by Chacha Technologies.",
   keywords: [
     "Chacha Technologies",
     "software development company",
@@ -38,24 +38,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://chach-a.com/login",
-    siteName: "Chacha Technologies",
-    title: "Chacha Technologies - Innovative Business Software Solutions",
-    description: "Transform your business with Chacha Technologies' cutting-edge management systems. We specialize in ERP, inventory management, production tracking, and custom enterprise solutions designed for modern businesses.",
+    siteName: "Business Management System",
+    title: "Business Management & ERP System",
+    description: "Comprehensive management platform for production tracking, inventory control, employee management, and sales automation. Streamline your business operations efficiently.",
     images: [
       {
         url: "https://www.chach-a.com/logoMark.svg",
         width: 1200,
         height: 630,
-        alt: "Chacha Technologies - Business Management Solutions",
+        alt: "Business Management System Dashboard",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chacha Technologies - Leading Software Solutions Provider",
-    description: "Innovative business management software and enterprise solutions. Streamline operations with our production management, inventory systems, and automation tools.",
+    title: "Business Management & ERP System",
+    description: "Streamline your operations with integrated production management, inventory tracking, and business automation tools.",
     images: ["https://www.chach-a.com/logoMark.svg"],
-    creator: "@ChachaTech",
   },
   alternates: {
     canonical: "https://feeds.chach-a.com/login",
@@ -85,7 +84,7 @@ export default function LoginLayout({
             name: "Chacha Technologies",
             url: "https://chach-a.com",
             logo: "https://www.chach-a.com/logoMark.svg",
-            description: "Leading software development company providing innovative business management solutions, ERP systems, inventory management, and custom enterprise software for businesses across Africa and beyond.",
+            description: "Software development company specializing in business management solutions, ERP systems, and enterprise software.",
             address: {
               "@type": "PostalAddress",
               addressCountry: "Africa",
@@ -122,7 +121,7 @@ export default function LoginLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            name: "Chacha Technologies Management System",
+            name: "Business Management System",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web-based",
             offers: {
@@ -155,8 +154,8 @@ export default function LoginLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Login - Chacha Technologies",
-            description: "Secure login portal for Chacha Technologies management systems. Access your business dashboard, track production, manage inventory, and streamline operations.",
+            name: "Login - Business Management System",
+            description: "Secure login portal for business management system. Access your dashboard, track production, manage inventory, and streamline operations.",
             url: "https://feeds.chach-a.com/login",
             provider: {
               "@type": "Organization",
