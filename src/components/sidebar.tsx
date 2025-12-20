@@ -10,6 +10,7 @@ import {
   Package,
   Factory,
   ShoppingCart,
+  FileText,
   LogOut,
   Menu,
   X,
@@ -25,6 +26,7 @@ const navigation = [
   { name: "Inventory", href: "/inventory", icon: Package },
   { name: "Production", href: "/production", icon: Factory },
   { name: "Sales", href: "/sales", icon: ShoppingCart },
+  { name: "Reports", href: "/reports", icon: FileText },
 ];
 
 export function Sidebar() {
