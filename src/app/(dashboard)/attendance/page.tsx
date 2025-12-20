@@ -35,6 +35,7 @@ type Employee = {
   id: number;
   name: string;
   role: string;
+  status: string;
 };
 
 type Attendance = {

@@ -4,7 +4,8 @@
       "Bash(npx shadcn@latest init -y)",
       "Bash(npm install:*)",
       "Bash(npx tailwindcss init -p)",
-      "Bash(npx shadcn@latest add:*)"
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }
