@@ -6,8 +6,7 @@ const nextConfig: NextConfig = {
 
   // Optimize images
   images: {
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 60,
+    unoptimized: true,
   },
 
   // Compress responses
