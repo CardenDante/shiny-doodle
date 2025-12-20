@@ -88,7 +88,7 @@ function AttendanceReport() {
     const params = new URLSearchParams();
     if (startDate) params.append("startDate", startDate);
     if (endDate) params.append("endDate", endDate);
-    if (employeeId) params.append("employeeId", employeeId);
+    if (employeeId && employeeId !== "all") params.append("employeeId", employeeId);
 
     const res = await fetch(`/api/reports/attendance?${params}`);
     const data = await res.json();
@@ -130,7 +130,7 @@ function AttendanceReport() {
                   <SelectValue placeholder="All Employees" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Employees</SelectItem>
+                  <SelectItem value="all">All Employees</SelectItem>
                   {employees.map((emp) => (
                     <SelectItem key={emp.id} value={emp.id.toString()}>
                       {emp.name}
@@ -272,7 +272,7 @@ function AttendanceReport() {
 function SalesReport() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("all");
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
@@ -281,7 +281,7 @@ function SalesReport() {
     const params = new URLSearchParams();
     if (startDate) params.append("startDate", startDate);
     if (endDate) params.append("endDate", endDate);
-    if (status) params.append("status", status);
+    if (status && status !== "all") params.append("status", status);
 
     const res = await fetch(`/api/reports/sales?${params}`);
     const data = await res.json();
@@ -323,7 +323,7 @@ function SalesReport() {
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Statuses</SelectItem>
+                  <SelectItem value="all">All Statuses</SelectItem>
                   <SelectItem value="pending">Pending</SelectItem>
                   <SelectItem value="confirmed">Confirmed</SelectItem>
                   <SelectItem value="delivered">Delivered</SelectItem>
@@ -465,7 +465,7 @@ function SalesReport() {
 function InventoryReport() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [movementType, setMovementType] = useState("");
+  const [movementType, setMovementType] = useState("all");
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
@@ -474,7 +474,7 @@ function InventoryReport() {
     const params = new URLSearchParams();
     if (startDate) params.append("startDate", startDate);
     if (endDate) params.append("endDate", endDate);
-    if (movementType) params.append("type", movementType);
+    if (movementType && movementType !== "all") params.append("type", movementType);
 
     const res = await fetch(`/api/reports/inventory?${params}`);
     const data = await res.json();
@@ -516,7 +516,7 @@ function InventoryReport() {
                   <SelectValue placeholder="All Types" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Types</SelectItem>
+                  <SelectItem value="all">All Types</SelectItem>
                   <SelectItem value="IN">In</SelectItem>
                   <SelectItem value="OUT">Out</SelectItem>
                   <SelectItem value="ADJUSTMENT">Adjustment</SelectItem>
@@ -642,7 +642,7 @@ function InventoryReport() {
 function ProductionReport() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("all");
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
@@ -651,7 +651,7 @@ function ProductionReport() {
     const params = new URLSearchParams();
     if (startDate) params.append("startDate", startDate);
     if (endDate) params.append("endDate", endDate);
-    if (status) params.append("status", status);
+    if (status && status !== "all") params.append("status", status);
 
     const res = await fetch(`/api/reports/production?${params}`);
     const data = await res.json();
@@ -693,7 +693,7 @@ function ProductionReport() {
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Statuses</SelectItem>
+                  <SelectItem value="all">All Statuses</SelectItem>
                   <SelectItem value="pending">Pending</SelectItem>
                   <SelectItem value="in_progress">In Progress</SelectItem>
                   <SelectItem value="completed">Completed</SelectItem>
