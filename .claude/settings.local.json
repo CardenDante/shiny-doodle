@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest init -y)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init -p)"
+    ]
+  }
+}
