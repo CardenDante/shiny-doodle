@@ -100,10 +100,10 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="border-t border-blue-200 p-3">
+      <div className="mt-auto border-t border-blue-200 p-3">
         <Button
           variant="ghost"
-          className="w-full justify-start gap-3 text-gray-700 hover:bg-red-50 hover:text-red-600"
+          className="w-full justify-start gap-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors"
           onClick={handleLogout}
         >
           <LogOut className="h-5 w-5" />
