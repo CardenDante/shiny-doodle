@@ -16,7 +16,7 @@ export default function DashboardLayout({
         </main>
         <footer className="flex-shrink-0 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-3 bg-white border-t border-gray-200">
           <a
-            href="https://chacha-a.com"
+            href="https://https://chach-a.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm text-gray-600 hover:text-blue-600 transition-colors font-mono tracking-wide"

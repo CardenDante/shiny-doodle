@@ -216,7 +216,7 @@ export default function LoginPage() {
         {/* Footer */}
         <div className="mt-8 text-center">
           <a
-            href="https://chacha-a.com"
+            href="https://https://chach-a.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs sm:text-sm text-gray-600 hover:text-blue-600 transition-colors font-mono tracking-wide"
