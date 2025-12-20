@@ -90,9 +90,12 @@ export default function LoginPage() {
 
         {/* Overlay Content */}
         <div className="absolute inset-0 flex flex-col justify-end p-12 text-white z-10">
-          <h2 className="text-4xl font-bold mb-4">Animal Feed Production</h2>
+          <div className="mb-4">
+            <h1 className="text-4xl font-bold mb-2">Enterprise Management Solutions</h1>
+            <p className="text-xl text-blue-200 font-semibold">Powered by Chacha Technologies</p>
+          </div>
           <p className="text-lg text-blue-100 mb-8">
-            Manage your entire feed production workflow with ease - from inventory to delivery
+            Transform your business operations with our comprehensive management platform. From production tracking to inventory control, streamline your entire workflow with cutting-edge technology designed for African businesses.
           </p>
 
           {/* Image indicators */}
@@ -149,7 +152,7 @@ export default function LoginPage() {
           <CardHeader className="space-y-1 pb-6">
             <CardTitle className="text-xl sm:text-2xl font-bold text-center text-gray-900">Welcome Back</CardTitle>
             <CardDescription className="text-center text-gray-600">
-              Enter your credentials to access your account
+              Sign in to access your business management dashboard
             </CardDescription>
           </CardHeader>
           <CardContent className="pb-6">

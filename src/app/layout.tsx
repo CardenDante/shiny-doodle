@@ -12,8 +12,34 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "Animal Feed Production Admin",
-  description: "Production management system for animal feed",
+  title: {
+    default: "Chacha Technologies - Business Management Software Solutions",
+    template: "%s | Chacha Technologies",
+  },
+  description: "Leading software development company in Africa. We provide innovative business management solutions, ERP systems, inventory management, and custom enterprise software for modern businesses.",
+  keywords: [
+    "Chacha Technologies",
+    "software development",
+    "business management software",
+    "ERP systems Africa",
+    "inventory management system",
+    "production management",
+    "enterprise software solutions"
+  ],
+  authors: [{ name: "Chacha Technologies", url: "https://chach-a.com" }],
+  creator: "Chacha Technologies",
+  metadataBase: new URL("https://chach-a.com"),
+  alternates: {
+    canonical: "/",
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#2563eb",
 };
 
 export default function RootLayout({
