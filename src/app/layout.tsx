@@ -14,7 +14,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: {
     default: "Chacha Technologies - Business Management Software Solutions",
-    template: "%s | Chacha Technologies",
+    template: "%s | Software Solutions for Modern Businesses",
   },
   description: "Leading software development company in Africa. We provide innovative business management solutions, ERP systems, inventory management, and custom enterprise software for modern businesses.",
   keywords: [
