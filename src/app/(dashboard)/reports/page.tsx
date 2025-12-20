@@ -249,6 +249,13 @@ function AttendanceReport() {
                                 ? "destructive"
                                 : "secondary"
                             }
+                            className={
+                              record.status === "present"
+                                ? "badge-present"
+                                : record.status === "absent"
+                                ? "badge-absent"
+                                : "badge-late"
+                            }
                           >
                             {record.status}
                           </Badge>
@@ -440,6 +447,13 @@ function SalesReport() {
                                 ? "secondary"
                                 : "outline"
                             }
+                            className={
+                              order.status === "delivered"
+                                ? "badge-delivered"
+                                : order.status === "confirmed"
+                                ? "badge-confirmed"
+                                : "badge-pending"
+                            }
                           >
                             {order.status}
                           </Badge>
@@ -593,7 +607,10 @@ function InventoryReport() {
                         <TableCell>{stock.unit}</TableCell>
                         <TableCell>{stock.reorderLevel}</TableCell>
                         <TableCell>
-                          <Badge variant={stock.isLow ? "destructive" : "default"}>
+                          <Badge
+                            variant={stock.isLow ? "destructive" : "default"}
+                            className={stock.isLow ? "badge-low-stock" : "badge-ok"}
+                          >
                             {stock.isLow ? "Low Stock" : "OK"}
                           </Badge>
                         </TableCell>
@@ -812,6 +829,13 @@ function ProductionReport() {
                                 : batch.status === "in_progress"
                                 ? "secondary"
                                 : "outline"
+                            }
+                            className={
+                              batch.status === "completed"
+                                ? "badge-completed"
+                                : batch.status === "in_progress"
+                                ? "badge-in-progress"
+                                : "badge-pending"
                             }
                           >
                             {batch.status.replace("_", " ")}
