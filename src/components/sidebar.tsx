@@ -24,6 +24,8 @@ const navigation = [
   { name: "Employees", href: "/employees", icon: Users },
   { name: "Attendance", href: "/attendance", icon: ClipboardList },
   { name: "Inventory", href: "/inventory", icon: Package },
+  // { name: "Production", href: "/production", icon: Factory },
+  // { name: "Sales", href: "/sales", icon: ShoppingCart },
   { name: "Reports", href: "/reports", icon: FileText },
 ];
 
